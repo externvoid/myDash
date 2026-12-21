@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>uv-dash — Apple API Reference</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Unified Toolbar (Dash-inspired) -->
+    <header class="toolbar">
+      <div class="toolbar-left">
+        <button id="home-btn" class="brand-btn" title="Home (Apple API Reference)">
+          <span class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none">
+              <rect x="2" y="2" width="16" height="16" rx="4" fill="currentColor" opacity="0.16"/>
+              <path d="M6 6.2h5.2a3.8 3.8 0 0 1 0 7.6H6V6.2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="brand-name">uv-dash</span>
+        </button>
+
+        <div class="nav-group">
+          <button id="sidebar-toggle" class="icon-btn" title="Toggle sidebar (⌘B)">
+            <svg viewBox="0 0 20 20" width="15" height="15" fill="none">
+              <rect x="2.5" y="3.5" width="15" height="13" rx="2" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M7.5 3.5v13" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+          </button>
+          <button id="back-btn" class="icon-btn" title="Back (⌘[)" disabled>
+            <svg viewBox="0 0 20 20" width="15" height="15" fill="none">
+              <path d="M12.5 4.5 7 10l5.5 5.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <button id="fwd-btn" class="icon-btn" title="Forward (⌘])" disabled>
+            <svg viewBox="0 0 20 20" width="15" height="15" fill="none">
+              <path d="M7.5 4.5 13 10l-5.5 5.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="toolbar-center">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 20 20" width="14" height="14" fill="none" aria-hidden="true">
+            <circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.7"/>
+            <path d="m13.2 13.2 3.3 3.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+          <input
+            id="search-input"
+            type="text"
+            placeholder="Search Apple API Reference… (type framework:symbol or press ⌘K)"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button id="search-clear" class="search-clear hidden" title="Clear (Esc)">×</button>
+          <kbd class="search-kbd" id="search-kbd">⌘K</kbd>
+        </div>
+        <select id="filter-framework" class="toolbar-select" title="Filter search by framework">
+          <option value="">All Frameworks</option>
+        </select>
+        <select id="filter-type" class="toolbar-select" title="Filter search by symbol kind">
+          <option value="">All Types</option>
+        </select>
+      </div>
+
+      <div class="toolbar-right">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button data-lang="swift" class="lang-btn active">Swift</button>
+          <button data-lang="objc" class="lang-btn">ObjC</button>
+        </div>
+        <button id="bookmark-btn" class="icon-btn" title="Bookmark current page" disabled>
+          <svg viewBox="0 0 20 20" width="15" height="15" fill="none">
+            <path d="m10 3.2 2.1 4.26 4.7.68-3.4 3.31.8 4.68L10 13.92l-4.2 2.21.8-4.68-3.4-3.31 4.7-.68L10 3.2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <button id="theme-btn" class="icon-btn" title="Switch theme (Auto / Light / Dark)">
+          <svg viewBox="0 0 20 20" width="15" height="15" fill="none">
+            <circle cx="10" cy="10" r="3.5" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M15.3 4.7l-1.4 1.4M6.1 13.9l-1.4 1.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main 3-Pane Workspace -->
+    <div class="workspace">
+      <!-- Left Sidebar -->
+      <aside id="sidebar" class="sidebar">
+        <div class="sidebar-tabs" role="tablist">
+          <button class="sidebar-tab active" data-side-tab="browse" role="tab">Browse</button>
+          <button class="sidebar-tab" data-side-tab="search" role="tab">
+            Search <span id="search-count" class="tab-badge hidden">0</span>
+          </button>
+          <button class="sidebar-tab" data-side-tab="saved" role="tab">Saved</button>
+        </div>
+
+        <!-- Browse Pane -->
+        <div id="pane-browse" class="side-pane active">
+          <div id="fw-list-view" class="browse-subview">
+            <div class="sub-filter">
+              <input id="fw-filter-input" type="text" placeholder="Filter frameworks…" autocomplete="off" spellcheck="false" />
+            </div>
+            <div id="fw-list" class="list-scroll"></div>
+          </div>
+
+          <div id="fw-symbols-view" class="browse-subview hidden">
+            <div class="fw-symbols-header">
+              <button id="fw-back-btn" class="link-btn">← Frameworks</button>
+              <span id="fw-current-name" class="fw-current-name"></span>
+            </div>
+            <div class="sub-filter sym-filters">
+              <input id="sym-filter-input" type="text" placeholder="Filter symbols…" autocomplete="off" spellcheck="false" />
+              <select id="sym-type-select" title="Symbol type">
+                <option value="">All</option>
+              </select>
+            </div>
+            <div id="fw-symbols-list" class="list-scroll"></div>
+          </div>
+        </div>
+
+        <!-- Search Results Pane -->
+        <div id="pane-search" class="side-pane">
+          <div id="search-status" class="search-status">Type in the search bar to find symbols.</div>
+          <div id="search-results" class="list-scroll"></div>
+        </div>
+
+        <!-- Bookmarks & History Pane -->
+        <div id="pane-saved" class="side-pane">
+          <div class="saved-section">
+            <div class="saved-header">
+              <span>Bookmarks</span>
+              <span id="bookmarks-count" class="muted-count">0</span>
+            </div>
+            <div id="bookmarks-list" class="saved-list"></div>
+          </div>
+          <div class="saved-section">
+            <div class="saved-header">
+              <span>History</span>
+              <button id="clear-history-btn" class="link-btn small">Clear</button>
+            </div>
+            <div id="history-list" class="saved-list"></div>
+          </div>
+        </div>
+      </aside>
+
+      <div id="sidebar-resizer" class="resizer" title="Drag to resize"></div>
+
+      <!-- Center Content Area -->
+      <main class="main-area">
+        <!-- Document Tabs -->
+        <div id="tab-bar" class="tab-bar hidden"></div>
+
+        <div class="content-and-toc">
+          <article id="doc-scroll" class="doc-scroll">
+            <div id="doc-content" class="doc-content">
+              <div class="loading-placeholder">Loading docset…</div>
+            </div>
+          </article>
+
+          <!-- Right On-This-Page TOC -->
+          <aside id="toc-pane" class="toc-pane hidden">
+            <div class="toc-title">On This Page</div>
+            <nav id="toc-nav" class="toc-nav"></nav>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
