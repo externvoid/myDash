@@ -20,6 +20,8 @@ Dash アプリ風の完全オフライン **Apple API Reference DocSets Viewer**
 uv run uv-dash
 ```
 
+uv-dashスクリプトは`.venv/bin`に配置されている。
+
 オプション:
 
 ```bash
